@@ -1,0 +1,16 @@
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地数据缓存：german.data 由 notebook 自动下载，不进仓库、不进提交 zip
+data/
+
+# 系统
+.DS_Store
+Thumbs.db
