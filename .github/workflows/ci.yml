@@ -39,9 +39,9 @@ jobs:
       - name: Verify figures generated
         run: |
           # 确认 figures 目录下至少生成了 6 张图片（EDA 要求）
-          # TODO: EDA 完成后，将下方 warning 改回 error 并恢复 exit 1，作为验收标准
           count=$(ls figures/*.png 2>/dev/null | wc -l)
           echo "生成图片数量: $count"
           if [ "$count" -lt 6 ]; then
-            echo "::warning::期望至少 6 张图，实际仅 $count 张（EDA 尚未完成，暂不阻断）"
+            echo "::error::期望至少 6 张图，实际仅 $count 张"
+            exit 1
           fi
