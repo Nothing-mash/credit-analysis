@@ -8,7 +8,7 @@
 ## 仓库结构
 
 ```
-组号_选题12_GermanCredit/
+11_选题12_GermanCredit/
 ├── 12_GermanCredit_项目任务书.ipynb   # 主代码、分析、报告底稿（可直接导出PDF）
 └── figures/                           # 所有可视化图片
     ├── fig01_xxx.png
@@ -78,6 +78,6 @@ pip install numpy pandas matplotlib scikit-learn
 
 ## 补充说明
 
-- 随机种子使用组长学号，保证复现一致性
+- 随机种子使用组长学号（2025404030232），保证复现一致性
 - 本项目无标准答案，重点考察完整数据分析流程、风控业务理解、模型验证逻辑
 - 所有预处理操作封装在 Pipeline 中，保证训练集、测试集处理隔离，避免数据泄漏
