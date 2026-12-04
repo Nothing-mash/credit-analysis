@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  notebook-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas matplotlib scikit-learn
+          pip install jupyter nbconvert
+
+      - name: Run notebook end-to-end
+        run: |
+          # 执行整个 notebook，超时与报错即失败；输出到临时文件，不污染仓库
+          jupyter nbconvert \
+            --to notebook \
+            --execute \
+            --ExecutePreprocessor.timeout=600 \
+            --output executed_notebook.ipynb \
+            "12_GermanCredit_项目任务书.ipynb"
+
+      - name: Verify figures generated
+        run: |
+          # 确认 figures 目录下至少生成了 6 张图片（EDA 要求）
+          count=$(ls figures/*.png 2>/dev/null | wc -l)
+          echo "生成图片数量: $count"
+          if [ "$count" -lt 6 ]; then
+            echo "::error::期望至少 6 张图，实际仅 $count 张"
+            exit 1
+          fi
