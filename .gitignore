@@ -8,8 +8,10 @@ __pycache__/
 .venv/
 venv/
 
-# 本地数据缓存：german.data 由 notebook 自动下载，不进仓库、不进提交 zip
+# 本地数据缓存：german.data 由 notebook 自动下载
+# 但为了 CI 确定性（避免依赖 UCI 外网波动），german.data 已提交进仓库
 data/
+!data/german.data
 
 # 系统
 .DS_Store

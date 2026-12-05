@@ -20,6 +20,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install CJK fonts
+        run: |
+          # ubuntu 不自带中文字体，matplotlib 会回退到 DejaVu 导致中文方框；装上 Noto CJK
+          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -28,7 +33,9 @@ jobs:
 
       - name: Run notebook end-to-end
         run: |
-          # 执行整个 notebook，超时与报错即失败；输出到临时文件，不污染仓库
+          # 先清空 figures/，再执行 notebook；确保图片是本次运行"真正生成"的，
+          # 而非仓库里已提交的旧图，这样后续计数才有意义
+          rm -rf figures && mkdir -p figures
           jupyter nbconvert \
             --to notebook \
             --execute \
