@@ -54,13 +54,14 @@
 ## 目录结构
 
 ```
-11_选题12_GermanCredit/
+.
 ├── 12_GermanCredit_项目任务书.ipynb   # 主文件：代码 + 分析 + 报告（可导出 PDF）
 ├── data/german.data                  # 数据集（已放进仓库，无需额外下载）
 ├── figures/                          # 13 张可视化图片
 │   ├── fig01 ~ fig06                 # 数据分析的 6 张图
 │   └── fig07 ~ fig13                 # 建模相关的 7 张图
-└── .github/workflows/ci.yml          # 自动测试配置
+├── .github/workflows/ci.yml          # 自动测试配置
+└── 任务一.md                          # 第一周分工存档（已完成，仅留档）
 ```
 
 ## 怎么运行
