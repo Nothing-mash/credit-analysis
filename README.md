@@ -8,14 +8,21 @@
 
 金融风控场景中两类错误代价不对称：将违约客户误判为可信客户（假阴性）损失远高于误拒优质客户（假阳性），项目不只以准确率为目标，同时结合代价矩阵、类别权重、分类阈值调整，寻找期望业务代价最低的模型方案。
 
+> **当前状态（2026-12-05）**：任务书模块 1–13 全部完成，13 个代码单元格全量执行无报错，
+> `figures/` 共 13 张图；代码已通过 GitHub Actions 校验。报告由 notebook 直接导出 PDF。
+
 ## 仓库结构
 
 ```
-11_选题12_GermanCredit/
-├── 12_GermanCredit_项目任务书.ipynb   # 主代码、分析、报告底稿（可直接导出PDF）
-└── figures/                           # 所有可视化图片
-    ├── fig01_xxx.png
-    └── ...
+.
+├── 12_GermanCredit_项目任务书.ipynb   # 主代码、分析、报告底稿（可直接导出 PDF）
+├── figures/                          # 全部可视化图片（fig01–fig06 为 EDA，fig07–fig13 为建模与误差分析）
+│   ├── fig01_xxx.png
+│   └── ...
+├── data/
+│   └── german.data                   # UCI 原始数据（空格分隔、无表头）
+├── .github/workflows/ci.yml          # GitHub Actions：全量执行 notebook + 图片数量校验
+└── 任务一.md                          # 第一周分工存档（已完成，仅留档）
 ```
 
 ## 环境与依赖
@@ -72,7 +79,7 @@ pip install numpy pandas matplotlib scikit-learn
 
 - 安装依赖（numpy、pandas、matplotlib、scikit-learn、jupyter）
 - 用 `jupyter nbconvert --execute` 全量执行 notebook，验证代码无报错
-- 校验 `figures/` 下至少生成 6 张图片（EDA 要求）
+- 校验 `figures/` 下至少生成 6 张图片（EDA 要求；当前实际生成 13 张）
 
 CI 作为项目验收标准：代码需完整跑通且图表数量达标才算通过。
 
